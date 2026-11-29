@@ -5,9 +5,9 @@ spring:
   application:
     name: notification
   datasource:
-    password: password
+    password: ${POSTGRES_PASSWORD}
     url: jdbc:postgresql://postgres:5432/notification
-    username: svasilev
+    username: ${POSTGRES_USER:svasilev}
   jpa:
     hibernate:
       ddl-auto: create-drop

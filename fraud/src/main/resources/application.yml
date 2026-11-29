@@ -5,9 +5,9 @@ spring:
   application:
     name: fraud
   datasource:
-    password: password
+    password: ${POSTGRES_PASSWORD}
     url: jdbc:postgresql://localhost:5432/fraud
-    username: svasilev
+    username: ${POSTGRES_USER:svasilev}
   jpa:
     hibernate:
       ddl-auto: create-drop
