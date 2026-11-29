@@ -3,11 +3,12 @@ services:
     container_name: postgres
     image: postgres
     environment:
-      POSTGRES_USER: svasilev
-      POSTGRES_PASSWORD: password
+      POSTGRES_USER: ${POSTGRES_USER:-svasilev}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (see .env.example)}
       PGDATA: /data/postgres
     volumes:
       - postgres:/data/postgres
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
     ports:
       - "5432:5432"
     networks:
@@ -19,7 +20,7 @@ services:
     image: dpage/pgadmin4
     environment:
       PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-pgadmin4@pgadmin.org}
-      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:-admin}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:?Set PGADMIN_DEFAULT_PASSWORD in .env (see .env.example)}
       PGADMIN_CONFIG_SERVER_MODE: 'False'
     volumes:
       - pgadmin:/var/lib/pgadmin
@@ -80,6 +81,8 @@ services:
       - "8080:8080"
     environment:
       - SPRING_PROFILES_ACTIVE=docker
+      - POSTGRES_USER=${POSTGRES_USER:-svasilev}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
     networks:
       - spring
       - postgres
@@ -96,6 +99,8 @@ services:
       - "8081:8081"
     environment:
       - SPRING_PROFILES_ACTIVE=docker
+      - POSTGRES_USER=${POSTGRES_USER:-svasilev}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
     networks:
       - spring
       - postgres
@@ -112,6 +117,8 @@ services:
       - "8082:8082"
     environment:
       - SPRING_PROFILES_ACTIVE=docker
+      - POSTGRES_USER=${POSTGRES_USER:-svasilev}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
     networks:
       - spring
       - postgres
