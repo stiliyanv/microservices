@@ -82,11 +82,3 @@ mvn package -P build-docker-image            # build and push images with Jib
 ## Configuration
 
 Secrets come from environment variables only: `POSTGRES_USER`, `POSTGRES_PASSWORD`, `PGADMIN_DEFAULT_EMAIL`, `PGADMIN_DEFAULT_PASSWORD`. See `.env.example`.
-
-## About
-
-Built by [Stiliyan Vasilev](https://github.com/stiliyanv) as a learning project on Spring Cloud microservices. Documentation, configuration hardening and CI were added with AI assistance (Claude).
-
-## License
-
-[MIT](LICENSE)
